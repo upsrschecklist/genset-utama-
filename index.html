@@ -903,14 +903,163 @@
             display: inline-block;
         }
 
+        /* Foto Riwayat & Tombol Lihat / Simpan */
+        .history-photo-box {
+            margin-top: 14px;
+            padding: 12px;
+            background: #faf6ef;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
         .history-card img { 
             max-width: 100%; 
             height: auto; 
             border-radius: 10px; 
-            margin-top: 16px; 
+            margin-top: 0; 
             max-height: 220px; 
             object-fit: contain;
             border: 1.5px solid var(--border-light);
+            cursor: zoom-in;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .history-card img:hover {
+            transform: scale(1.01);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        .photo-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .btn-photo-view, .btn-photo-download {
+            padding: 7px 13px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-photo-view {
+            background: #ffffff;
+            color: var(--gold-dark);
+            border: 1.5px solid var(--border-gold);
+        }
+
+        .btn-photo-view:hover {
+            background: #fef3c7;
+        }
+
+        .btn-photo-download {
+            background: #ecfdf5;
+            color: #065f46;
+            border: 1.5px solid #6ee7b7;
+        }
+
+        .btn-photo-download:hover {
+            background: #d1fae5;
+        }
+
+        /* Modal Preview Foto Layar Penuh */
+        .photo-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.86);
+            backdrop-filter: blur(4px);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+
+        .photo-modal.open {
+            display: flex;
+        }
+
+        .photo-modal-content {
+            background: #fffdfa;
+            border: 2px solid var(--border-gold);
+            border-radius: 16px;
+            max-width: 92vw;
+            max-height: 92vh;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+        }
+
+        .photo-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--text-main);
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 10px;
+        }
+
+        .photo-modal-img-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: auto;
+            max-height: 70vh;
+            background: #f4efe6;
+            border-radius: 10px;
+            padding: 8px;
+        }
+
+        .photo-modal-img-wrap img {
+            max-width: 100%;
+            max-height: 67vh;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .photo-modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-modal-close {
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1.5px solid #cbd5e1;
+            background: #f1f5f9;
+            color: #334155;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-modal-save {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: none;
+            background: var(--gold-gradient);
+            color: #2c2416;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(184, 134, 11, 0.25);
         }
 
         .history-header { 
@@ -1055,7 +1204,7 @@
                 margin: 0 !important;
                 height: auto !important;
             }
-            .container { display: none !important; }
+            .container, .photo-modal { display: none !important; }
             #printArea { display: block !important; width: 100% !important; }
             #printArea table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 8px; table-layout: fixed; }
             #printArea th, #printArea td {
@@ -1358,6 +1507,23 @@
     </div>
 </div>
 
+<!-- MODAL PREVIEW & DOWNLOAD FOTO -->
+<div id="photoPreviewModal" class="photo-modal" onclick="closePhotoModal(event)">
+    <div class="photo-modal-content" onclick="event.stopPropagation()">
+        <div class="photo-modal-header">
+            <span id="photoModalTitle">📷 Bukti Foto Pemeriksaan</span>
+            <button type="button" class="btn-modal-close" onclick="closePhotoModal()">✖ Tutup</button>
+        </div>
+        <div class="photo-modal-img-wrap">
+            <img id="photoModalImg" src="" alt="Preview Bukti Foto">
+        </div>
+        <div class="photo-modal-footer">
+            <button type="button" class="btn-modal-save" id="btnModalDownload">💾 Simpan / Download Foto</button>
+            <button type="button" class="btn-modal-close" onclick="closePhotoModal()">Tutup</button>
+        </div>
+    </div>
+</div>
+
 <div id="printArea">
     <h3>RS HERMINA SOLO</h3>
     <h2>LAPORAN PEMERIKSAAN GENSET UTAMA 650kVA</h2>
@@ -1428,6 +1594,68 @@
 
     let selectedFile = { chk: null };
     let editingRecord = { checklist: null, outage: null };
+
+    function viewHistoryPhoto(id) {
+        const item = checklistData.find(d => String(d.id) === String(id));
+        if (!item || !item.foto) return alert('Foto tidak ditemukan.');
+
+        const modal = document.getElementById('photoPreviewModal');
+        const imgEl = document.getElementById('photoModalImg');
+        const titleEl = document.getElementById('photoModalTitle');
+        const btnDownload = document.getElementById('btnModalDownload');
+
+        imgEl.src = item.foto;
+        titleEl.innerText = `📷 Bukti Foto Genset 650kVA — ${item.tanggal} (${item.jam || '-'} WIB)`;
+        btnDownload.onclick = () => downloadHistoryPhoto(id);
+        modal.classList.add('open');
+    }
+
+    function closePhotoModal(event) {
+        if (event && event.target !== event.currentTarget) return;
+        const modal = document.getElementById('photoPreviewModal');
+        modal.classList.remove('open');
+        document.getElementById('photoModalImg').src = '';
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closePhotoModal();
+    });
+
+    function downloadHistoryPhoto(id) {
+        const item = checklistData.find(d => String(d.id) === String(id));
+        if (!item || !item.foto) return alert('Foto tidak tersedia untuk diunduh.');
+
+        const safeDate = String(item.tanggal || 'foto').replace(/[^0-9-]/g, '');
+        const safeTime = String(item.jam || '00-00').replace(/[^0-9]/g, '');
+        const filename = `Genset650kVA_${safeDate}_${safeTime}.jpg`;
+        const src = String(item.foto);
+
+        if (src.startsWith('data:image')) {
+            const link = document.createElement('a');
+            link.href = src;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            return;
+        }
+
+        fetch(src)
+            .then(res => res.blob())
+            .then(blob => {
+                const blobUrl = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = blobUrl;
+                link.download = filename;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+            })
+            .catch(() => {
+                window.open(src, '_blank', 'noopener');
+            });
+    }
 
     function isAkiIssueStatus(val) {
         const s = String(val || '').toLowerCase();
@@ -2470,6 +2698,16 @@
             const oliDisplayHtml = oliBad ? `<span class="component-issue-value">${item.oli} ⚠️</span>` : `${item.oli}`;
             const radDisplayHtml = radBad ? `<span class="component-issue-value">${item.radiator} ⚠️</span>` : `${item.radiator}`;
 
+            const photoHtml = item.foto ? `
+                <div class="history-photo-box">
+                    <img src="${item.foto}" alt="Bukti Foto" onclick="viewHistoryPhoto('${item.id}')" title="Klik untuk memperbesar foto">
+                    <div class="photo-actions">
+                        <button type="button" class="btn-photo-view" onclick="viewHistoryPhoto('${item.id}')">🔍 Lihat Foto</button>
+                        <button type="button" class="btn-photo-download" onclick="downloadHistoryPhoto('${item.id}')">💾 Simpan Foto</button>
+                    </div>
+                </div>
+            ` : '';
+
             container.innerHTML += `
                 <div class="${cardClass}">
                     <div class="history-header">
@@ -2489,7 +2727,7 @@
                     </div>
                     ${infoKendalaHtml}
                     ${infoOpsionalHtml}
-                    ${item.foto ? `<img src="${item.foto}" alt="Bukti Foto">` : ''}
+                    ${photoHtml}
                     <div class="card-actions">
                         <button type="button" class="btn-card-edit" onclick="startEditChecklist('${item.id}')">✏️ Edit</button>
                         <button type="button" class="btn-card-delete" onclick="deleteRecord('checklist', '${item.id}', '${item.tanggal}')">🗑️ Hapus</button>
